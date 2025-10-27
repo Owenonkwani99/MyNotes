@@ -1,0 +1,227 @@
+.dropdownOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 100px;
+  z-index: 1000;
+}
+
+.dropdown {
+  background: #1d1d1d;
+  border: 1px solid #333;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 400px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  animation: slideDown 0.2s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.searchContainer {
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-bottom: 1px solid #333;
+}
+
+.searchContainer svg {
+  color: #666;
+}
+
+.searchContainer input {
+  flex: 1;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1rem;
+}
+
+.searchContainer input:focus {
+  outline: none;
+}
+
+.searchContainer input::placeholder {
+  color: #666;
+}
+
+.courseList {
+  font-family: 'Poppins', sans-serif;
+  overflow-y: auto;
+  max-height: 400px;
+  padding: 0.5rem;
+}
+
+.courseList::-webkit-scrollbar {
+  width: 8px;
+}
+
+.courseList::-webkit-scrollbar-track {
+  background: #1d1d1d;
+  border-radius: 4px;
+}
+
+.courseList::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+.courseList::-webkit-scrollbar-thumb:hover {
+  background: #444;
+}
+
+.courseItem {
+  font-family: 'Poppins', sans-serif;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.courseItem:hover {
+  background: #2d2d2d;
+  color: var(--accent-lime);
+}
+
+.noResults {
+  padding: 2rem;
+  text-align: center;
+  color: #666;
+}
+
+.dropdownContainer {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: #1d1d1d;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  z-index: 10;
+  width: 240px;
+  max-height: 320px;
+  overflow-y: auto;
+  margin-top: 0.5rem;
+  padding: 1rem;
+  border: 1px solid #333;
+  font-family: 'Poppins', sans-serif;
+}
+
+.dropdownHeader {
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #333;
+}
+
+.dropdownHeader h3 {
+  margin: 0;
+  color: var(--primary);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  color: #666;
+  cursor: pointer;
+  padding: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.closeButton:hover {
+  color: var(--accent-lime);
+  background: rgba(var(--accent-lime-rgb), 0.1);
+}
+
+.categoryList {
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.categoryItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-radius: 8px;
+  background: none;
+  border: none;
+  color: var(--primary);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+}
+
+.categoryItem:hover {
+  background: rgba(var(--accent-lime-rgb), 0.1);
+}
+
+.categoryItem svg {
+  color: #666;
+}
+
+.categoryItem:hover svg {
+  color: var(--accent-lime);
+}
+
+.noCategories {
+  color: #666;
+  text-align: center;
+  padding: 1rem;
+  font-family: 'Poppins', sans-serif;
+}
+
+.dropdownContainer::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dropdownContainer::-webkit-scrollbar-track {
+  background: #1d1d1d;
+  border-radius: 10px;
+}
+
+.dropdownContainer::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 10px;
+}
+
+.dropdownContainer::-webkit-scrollbar-thumb:hover {
+  background: #444;
+} 

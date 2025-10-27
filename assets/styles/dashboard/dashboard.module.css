@@ -1,0 +1,1087 @@
+.dashboardContainer {
+  padding: 2rem;
+  min-height: 100vh;
+  color: #fff;
+}
+
+/* Welcome Section */
+.welcomeSection {
+  margin-bottom: 2rem;
+}
+
+.welcomeSection h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: var(--primary);
+}
+
+.accentText {
+  color: var(--accent-lime);
+}
+
+.welcomeSection p {
+  color: #888;
+  font-size: 1.1rem;
+}
+
+/* Quick Guide Section */
+.quickGuideSection {
+  background: #1d1d1d;
+  border-radius: 30px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+
+.quickGuideSection h2 {
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+  color: #fff;
+}
+
+.guideGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.guideCard {
+  background: #2d2d2d;
+  border-radius: 20px;
+  padding: 1.5rem;
+  transition: transform 0.2s ease;
+}
+
+.guideCard:hover {
+  transform: translateY(-5px);
+}
+
+.guideIcon {
+  background: rgba(var(--accent-lime), 1);
+  color: var(--accent-lime);
+  width: 48px;
+  height: 48px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.guideCard h3 {
+  color: #fff;
+  margin-bottom: 0.5rem;
+}
+
+.guideCard p {
+  color: #888;
+  font-size: 0.9rem;
+}
+
+/* Course Selection */
+.courseSection {
+  margin-top: 5rem;
+  margin-bottom: 2rem;
+}
+
+.courseSection h2 {
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.courseGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.courseGrid .courseButton {
+  font-family: 'Poppins', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  background: #1d1d1d;
+  border: 1px solid #333;
+  color: #fff;
+  cursor: pointer;
+}
+
+.courseButton:hover {
+  background: #2d2d2d;
+  border-color: var(--accent-lime);
+}
+
+.courseButton.selected {
+  background: rgba(var(--accent-lime-rgb), 0.1);
+  border-color: var(--accent-lime);
+  color: var(--accent-lime);
+}
+
+.seeMoreLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--accent-lime);
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.seeMoreLink:hover {
+  color: var(--accent-lime);
+  transform: translateX(4px); 
+}
+
+.seeMoreLink span {
+  transition: transform 0.2s ease;
+  color: var(--accent-lime);
+}
+
+.seeMoreLink:hover span {
+  transform: translateX(4px);
+}
+
+/* Search Section */
+.searchSection {
+  margin-bottom: 2rem;
+}
+
+.searchContainer {
+  background: #1d1d1d;
+  border-radius: 20px;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border: 1px solid #333;
+}
+
+.searchIcon {
+  color: #888;
+}
+
+.searchInput {
+  font-family: 'Poppins', sans-serif;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1rem;
+  width: 100%;
+  padding: 0.5rem 0;
+}
+
+.searchInput:focus {
+  outline: none;
+}
+
+.searchInput::placeholder {
+  color: #666;
+}
+
+/* Advertisement Section */
+.adSection {
+  margin-bottom: 2rem;
+}
+
+.adBanner {
+  background: #1d1d1d;
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+  color: #888;
+  border: 1px dashed #333;
+}
+
+.bottomAd {
+  margin-top: 2rem;
+  background: #1a1a1a;
+  border-style: dashed;
+  border-width: 1px 0;
+  border-radius: 0;
+}
+
+/* Upgrade Benefits Section */
+.upgradeBenefits {
+  background: #1d1d1d;
+  border-radius: 16px;
+  padding: 2rem;
+}
+
+.upgradeBenefits h2 {
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+}
+
+.tierCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.tierCard {
+  background: #2d2d2d;
+  border-radius: 12px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.tierHeader {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.tierHeader svg {
+  font-size: 2rem;
+}
+
+.tierCard:first-child .tierHeader {
+  color: var(--accent-lime);
+}
+
+.tierCard:last-child .tierHeader {
+  color: #ffd700;
+}
+
+.tierCard h3 {
+  font-size: 1.5rem;
+  color: #fff;
+}
+
+.tierCard ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tierCard li {
+  color: #888;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mainTrialButton,
+.upgradeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  background: var(--accent-lime);
+  color: #000;
+}
+
+.mainTrialButton:hover {
+  background: #4ade80;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(74, 222, 128, 0.15);
+}
+
+/* Brand Section */
+.brandSection {
+  text-align: center;
+  padding: 3rem 0;
+  border-top: 1px solid #333;
+  margin-top: 3rem;
+}
+
+.brandSection h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: var(--primary);
+}
+
+.brandSection p {
+  color: #888;
+  font-size: 1.1rem;
+}
+
+/* Scholar Program Section */
+.scholarSection {
+  background: #fff;
+  border-radius: 12px;
+  padding: 2rem;
+  margin: 2rem 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.scholarHeader {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.scholarIcon {
+  font-size: 2.5rem;
+  color: #ffd700;
+}
+
+.scholarHeader h2 {
+  color: #2c3e50;
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.scholarIntro {
+  font-size: 1.1rem;
+  color: #555;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.howItWorks {
+  background: #f8f9fa;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+}
+
+.howItWorks h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #2c3e50;
+  margin-bottom: 1rem;
+}
+
+.stepsList {
+  padding-left: 2rem;
+  margin: 1rem 0;
+}
+
+.stepsList li {
+  margin-bottom: 0.8rem;
+  color: #444;
+  line-height: 1.4;
+}
+
+.planComparison {
+  margin: 2rem 0;
+}
+
+.plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.planCard {
+  background: #fff;
+  border: 1px solid #e1e4e8;
+  border-radius: 8px;
+  padding: 1.5rem;
+  transition: transform 0.2s;
+}
+
+.planCard:hover {
+  transform: translateY(-5px);
+}
+
+.planCard.featured {
+  border: 2px solid #4CAF50;
+  position: relative;
+}
+
+.planCard h4 {
+  color: #2c3e50;
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.planCard ul {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+}
+
+.planCard ul li {
+  margin: 0.5rem 0;
+  padding-left: 1.5rem;
+  position: relative;
+}
+
+.planCard ul li:before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #4CAF50;
+}
+
+.upgradeButton.primary {
+
+  background: linear-gradient(135deg, var(--accent-lime) 0%, #28d322 100%);
+  color: white;
+}
+
+.upgradeButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.semesterOffer {
+  text-align: center;
+  color: #666;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.testimonial {
+  background: #f8f9fa;
+  border-left: 4px solid #4CAF50;
+  padding: 1.5rem;
+  margin: 2rem 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.testimonialIcon {
+  color: #4CAF50;
+  margin-bottom: 1rem;
+}
+
+.testimonial blockquote {
+  margin: 0;
+  font-style: italic;
+  color: #444;
+  font-size: 1.1rem;
+}
+
+.testimonial footer {
+  margin-top: 0.5rem;
+  color: #666;
+}
+
+.faqSection {
+  margin: 2rem 0;
+}
+
+.faqList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.faqItem {
+  border: 1px solid #e1e4e8;
+  border-radius: 8px;
+  padding: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.faqItem:hover {
+  background: #f8f9fa;
+}
+
+.faqItem h4 {
+  margin: 0;
+  color: #2c3e50;
+  font-size: 1.1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.faqAnswer {
+  margin: 0.8rem 0 0;
+  color: #555;
+  display: none;
+}
+
+.faqItem.expanded .faqAnswer {
+  display: block;
+}
+
+.scholarFooter {
+  text-align: center;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid #e1e4e8;
+}
+
+.scholarFooter h3 {
+  color: #2c3e50;
+  margin-bottom: 1.5rem;
+}
+
+.footerCta {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .dashboardContainer {
+    padding: 1rem;
+  }
+
+  .guideGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .tierCards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Base button styles */
+.buttonBase {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/* Update buttons to include base styles directly */
+.courseButton {
+  font-family: 'Poppins', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  background: #1d1d1d;
+  border: 1px solid #333;
+  color: #fff;
+  cursor: pointer;
+}
+
+.mainTrialButton,
+.upgradeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  background: var(--accent-lime);
+  color: #000;
+}
+
+.upgradeButton.primary {
+  background: linear-gradient(135deg, var(--accent-lime) 0%, #4ade80 100%);
+  color: #000;
+}
+
+.upgradeButton.primary:hover {
+  background: linear-gradient(135deg, #60de4a 0%, var(--accent-lime) 100%);
+}
+
+/* New styles for tier-specific features */
+.upgradeBanner {
+  background: linear-gradient(135deg, rgba(74, 222, 128, 0.1) 0%, rgba(74, 222, 128, 0.05) 100%);
+  border: 1px solid rgba(74, 222, 128, 0.2);
+  border-radius: 16px;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.upgradeBanner svg {
+  color: var(--accent-lime);
+  font-size: 2rem;
+}
+
+.upgradeBanner p {
+  color: var(--primary);
+  margin: 0;
+  flex: 1;
+}
+
+.upgradeButton:hover {
+  transform: translateY(-2px);
+}
+
+/* Locked feature styles */
+.guideCard.locked {
+  position: relative;
+  opacity: 0.8;
+}
+
+.guideCard.locked .guideIcon {
+  background: rgba(255, 255, 255, 0.1);
+  color: #666;
+}
+
+.lockIcon {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  color: #666;
+  font-size: 1.2rem;
+}
+
+.unlockFeature {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  background: rgba(74, 222, 128, 0.1);
+  color: var(--accent-lime);
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.unlockFeature:hover {
+  background: rgba(74, 222, 128, 0.2);
+}
+
+/* Tier card styles */
+.tierCard {
+  position: relative;
+  border: 1px solid #333;
+}
+
+.currentTier {
+  border: 1px solid var(--accent-lime);
+  background: rgba(74, 222, 128, 0.05);
+}
+
+.currentPlan {
+  position: absolute;
+  top: -12px;
+  right: 1rem;
+  background: var(--accent-lime);
+  color: #000;
+  padding: 0.25rem 1rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.upgradeLink {
+  display: inline-block;
+  width: 100%;
+  text-align: center;
+  padding: 0.75rem;
+  background: var(--accent-lime);
+  color: #000;
+  text-decoration: none;
+  border-radius: 8px;
+  margin-top: 1rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.upgradeLink:hover {
+  transform: translateY(-2px);
+}
+
+/* Ad styles */
+.adButton {
+  font-family: 'Poppins', sans-serif;
+  display: inline-block;
+  padding: 0.5rem 1.5rem;
+  background: var(--accent-lime);
+  color: #000;
+  text-decoration: none;
+  border-radius: 8px;
+  margin-top: 0.5rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.adButton:hover {
+  transform: translateY(-2px);
+}
+
+.adBanner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.adBanner p {
+  margin: 0;
+  color: var(--primary);
+}
+
+.myComradePromo .chatButton {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  cursor: pointer;  
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .upgradeBanner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .tierCards {
+    grid-template-columns: 1fr;
+  }
+
+  .guideGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .courseGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .courseGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .upgradeBanner {
+    padding: 1rem;
+  }
+}
+
+/* MyComrade Promotion Styles */
+.myComradePromo {
+  display: flex;
+  background: linear-gradient(135deg, #121212 0%, #1a1a1a 100%);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  margin-bottom: 2rem;
+  margin-top: 5rem;
+}
+
+.promoContent {
+  flex: 1;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.promoIcon {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  margin-bottom: 1.5rem;
+}
+
+.aiIcon {
+  position: absolute;
+  font-size: 3rem !important;
+  color: var(--accent-lime);
+}
+
+.starIcon {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  font-size: 1.5rem !important;
+  color: #FFD700;
+  animation: pulse 2s infinite;
+}
+
+.myComradePromo h2 {
+  font-size: 1.8rem;
+  margin: 0 0 1rem 0;
+  background: linear-gradient(to right, #fff, #e0e0e0);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.myComradePromo p {
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.comradeFeatures {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.featureItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.featureItem svg {
+  color: var(--accent-lime);
+}
+
+.chatButton {
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  background: linear-gradient(135deg, var(--accent-lime) 0%, #4ade80 100%);
+  color: #000;
+  font-weight: 600;
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 1.1rem;
+  align-self: flex-start;
+}
+
+.chatButton:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(var(--accent-lime-rgb), 0.3);
+}
+
+.comradeExample {
+  flex: 1;
+  background-color: rgba(255, 255, 255, 0.03);
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.exampleChat {
+  width: 100%;
+  max-width: 400px;
+}
+
+.userMessage, .aiMessage {
+  padding: 1rem;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  max-width: 90%;
+}
+
+.userMessage {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-left: auto;
+}
+
+.aiMessage {
+  
+  display: flex;
+  gap: 0.8rem;
+}
+
+.messageIcon {
+  color: var(--accent-lime);
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+}
+
+.userMessage p, .aiMessage p {
+  margin: 0;
+}
+
+/* Highlighted quick access card */
+.quickAccessCard.highlighted {
+  background: linear-gradient(135deg, rgba(var(--accent-lime-rgb), 0.2) 0%, rgba(74, 222, 128, 0.2) 100%);
+  border: 1px solid rgba(var(--accent-lime-rgb), 0.3);
+}
+
+/* Animation */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .myComradePromo {
+    flex-direction: column;
+  }
+  
+  .comradeExample {
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+
+@media (max-width: 768px) {
+  .comradeFeatures {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  
+  .chatButton {
+    width: 100%;
+  }
+}
+
+/* Quick Access Section */
+.quickAccess {
+  margin-bottom: 2rem;
+}
+
+.quickAccess h2 {
+  margin-bottom: 1.5rem;
+  color: #fff;
+}
+
+.quickAccessGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.quickAccessCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-decoration: none;
+  color: #fff;
+  transition: all 0.2s;
+}
+
+.quickAccessCard svg {
+  font-size: 2rem;
+  margin-bottom: 0.8rem;
+  color: var(--accent-lime);
+}
+
+.quickAccessCard:hover {
+  transform: translateY(-5px);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.quickAccessCard.highlighted {
+  position: relative;
+  overflow: hidden;
+}
+
+.quickAccessCard.highlighted::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-lime), #4ade80);
+}
+
+/* Add these styles to your dashboard CSS file */
+.searchForm {
+  margin: 2rem 0;
+  max-width: 600px;
+  width: 100%;
+}
+
+.searchBar {
+  display: flex;
+  align-items: center;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 0.5rem 1rem;
+  transition: all 0.3s ease;
+}
+
+.searchBar:focus-within {
+  border-color: var(--accent-lime);
+  box-shadow: 0 0 0 2px rgba(var(--accent-lime-rgb), 0.3);
+}
+
+.searchBar svg {
+  color: #666;
+  margin-right: 0.75rem;
+}
+
+.searchInput {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--primary);
+  font-size: 1rem;
+  padding: 0.5rem 0;
+  outline: none;
+  width: 100%;
+}
+
+.searchButton {
+  background: var(--accent-lime);
+  color: #000;
+  border: none;
+  border-radius: 12px;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  margin-top: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.searchButton:hover {
+  background: #4ade80;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(74, 222, 128, 0.15);
+}
+
+.aiIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8em;
+  margin-left: 0.15rem;
+  position: relative;
+  top: 0em;
+  color: var(--accent-lime, #4ade80);
+  transition: all 0.3s ease;
+}
+
+.aiIcon:hover {
+  transform: rotate(20deg);
+  filter: drop-shadow(0 0 3px rgba(74, 222, 128, 0.5));
+}

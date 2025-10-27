@@ -1,0 +1,701 @@
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  height: 100%;
+  max-width: 1200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.3s ease-in-out;
+  z-index: 1;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal {
+  font-family: 'Poppins', sans-serif;
+  width: 100%;
+  min-height: 100vh;
+  background-color: transparent;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 2.5fr; /* Left column 1/3, right column 2/3 */
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Left Column - Contains 3 vertical sections */
+.leftColumn {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #333333;
+  background-color: transparent;
+  overflow-y: auto;
+  position: relative; /* Added position relative */
+  min-width: 320px; /* Added minimum width */
+  max-width: 400px; /* Added maximum width */
+}
+
+/* Section 1: Note Header */
+.noteHeader {
+  padding: 20px;
+  border-bottom: 1px solid #333333;
+}
+
+.noteHeader h2 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--primary, #ffffff);
+  margin: 0 0 8px 0;
+  line-height: 1.3;
+}
+
+.metadata {
+  display: flex;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--accent-lime);
+  margin-bottom: 10px;
+}
+
+.actionButtons {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.actionButton {
+  font-family: 'Poppins', sans-serif;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #a0a0a0;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.actionButton:hover {
+  background-color: #2a2a2a;
+  color: var(--primary);
+  border: 1px solid #444;
+}
+
+.actionButton.active {
+  color: var(--accent-lime, #4ade80);
+}
+
+.closeButton {
+  font-family: 'Poppins', sans-serif;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #a0a0a0;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  margin-left: auto;
+  border: 1px solid transparent;
+}
+
+.closeButton:hover {
+  background-color: #3d2222;
+  color: #f87171;
+  border: 1px solid #444;
+}
+
+/* Section 2: Study Tools */
+.studyTools {
+  border-bottom: 1px solid #333333;
+  
+}
+
+.toolsHeader {
+  font-family: 'Poppins', sans-serif;
+  color: var(--primary, #ffffff);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolsIcon {
+  font-size: 1.25rem;
+  color: var(--accent-lime, #4ade80);
+}
+
+.toolsHeader h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.toolsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.toolItem {
+  position: relative;
+}
+
+.toolButton {
+  font-family: 'Poppins', sans-serif;
+  width: 100%;
+  background-color: #2a2a2a;
+  border: 1px solid #333333;
+  border-radius: 12px;
+  padding: 8px 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.2s ease;
+}
+
+.toolButton svg {
+  font-size: 1.25rem;
+  color: #a0a0a0;
+}
+
+.toolButton:hover {
+  background-color: #3a3a3a;
+  
+}
+
+.toolButton span {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.75rem;
+  color: #a0a0a0;
+}
+
+.colorPickerDropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #1d1d1d;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  padding: 8px;
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+  margin-top: 8px;
+  border: 1px solid #333;
+  animation: fadeIn 0.2s ease;
+}
+
+.colorOption {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.colorOption.active {
+  border-color: var(--accent-lime, #4ade80);
+  transform: scale(1.1);
+}
+
+.colorOption:hover {
+  transform: scale(1.2);
+}
+
+/* Section 3: AI Assistant */
+.aiAssistant {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow-y: hidden; /* Changed from auto to hidden */
+  min-height: 300px; /* Added minimum height */
+  position: relative; /* Added position relative */
+}
+
+.aiHeader {
+  padding: 12px 20px;
+  background-color: transparent;
+  border-bottom: 1px solid #333333;
+}
+
+.aiHeader h3 {
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--primary);
+}
+
+.aiHeader svg{
+  font-size: 1.25rem;
+  color: var(--accent-lime, #4ade80);
+}
+
+.aiChatMessages {
+  flex: 1;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background-color: transparent;
+  height: auto;
+  overflow-y: auto;
+  max-height: calc(100% - 110px); /* Added max-height to prevent overflow */
+}
+
+.aiChatWelcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  margin-top: 20px;
+  color: #a0a0a0;
+  animation: fadeIn 0.3s ease-in-out;
+  height: auto;
+}
+
+.aiChatWelcome h4 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #8a8a8a;
+}
+
+.aiChatWelcome > p{
+  font-size:14px;
+  font-weight: 300;
+  color: #6e6e6e;
+}
+
+.aiWelcomeIcon {
+  font-size: 32px;
+  color: var(--accent-lime, #4ade80);
+  margin-bottom: 16px;
+}
+
+.aiMessage {
+  font-family: 'Poppins', sans-serif;
+  max-width: 90%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  line-height: 1.5;
+  font-size: 14px;
+  margin-bottom: 10px;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.userMessage {
+  background: linear-gradient(135deg, var(--accent-lime, #4ade80) 0%, #4ade80 100%);
+  color: #000;
+  align-self: flex-end;
+}
+
+.assistantMessage {
+  background-color: transparent;
+  color: var(--primary, #e0e0e0);
+  text-align: left;
+  padding: 0;
+}
+
+.messageContent {
+  display: flex;
+  gap: 8px;
+}
+
+.messageText{
+  overflow-y: auto;
+}
+
+.aiIcon {
+  color: var(--accent-lime, #4ade80);
+  font-size: 18px;
+  margin-top: 2px;
+}
+
+.aiChatInput {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 16px;
+  border-top: 1px solid #333333;
+  gap: 8px;
+  background-color: transparent;
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  z-index: 5;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.aiChatInput textarea {
+  font-family: 'Poppins', sans-serif;
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid #444444;
+  border-radius: 20px;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s ease;
+  background-color: #1d1d1d;
+  color: var(--primary, #e0e0e0);
+  min-height: 40px;
+  max-height: 120px;
+  resize: none; /* Changed from auto to none */
+  overflow-y: auto;
+}
+
+.aiChatInput input:focus {
+  border-color: var(--accent-lime, #4ade80);
+  box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.2);
+}
+
+.sendButton {
+  background: linear-gradient(135deg, var(--accent-lime, #4ade80) 0%, #4ade80 100%);
+  color: #000;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sendButton:hover {
+  background: linear-gradient(135deg, #4ade80 0%, var(--accent-lime, #4ade80) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(74, 222, 128, 0.2);
+}
+
+.sendButton:disabled {
+  background-color: #444444;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Right Column - Content Area */
+.rightColumn {
+  height: 100%;
+  width: 100%;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.contentContainer {
+  width: 100%;
+  height: 100%;
+}
+
+
+.content {
+  white-space: pre-line;
+}
+
+/* Highlighting Feature */
+.textHighlight {
+  border-radius: 2px;
+}
+
+.aiPrompt {
+  position: fixed;
+  transform: translateX(-50%);
+  background-color: #1d1d1d;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  padding: 8px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid #333;
+  animation: fadeIn 0.2s ease;
+}
+
+.aiPromptButton {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, var(--accent-lime, #4ade80) 0%, #4ade80 100%);
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.aiPromptButton:hover {
+  background: linear-gradient(135deg, #4ade80 0%, var(--accent-lime, #4ade80) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(74, 222, 128, 0.2);
+}
+
+
+
+/* Free user lock overlay */
+.lockOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(18, 18, 18, 0.9);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  text-align: center;
+  z-index: 5;
+  color: var(--primary, #e0e0e0);
+}
+
+.lockIcon {
+  font-size: 48px;
+  color: var(--accent-lime, #4ade80);
+  margin-bottom: 16px;
+}
+
+.upgradeButton {
+  font-family: 'Poppins', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  color: #000;
+  background: linear-gradient(135deg, var(--accent-lime, #4ade80) 0%, #4ade80 100%);
+  margin-top: 24px;
+}
+
+.upgradeButton:hover {
+  background: linear-gradient(135deg, #4ade80 0%, var(--accent-lime, #4ade80) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(74, 222, 128, 0.2);
+}
+
+.timerBadge {
+  font-family: 'Poppins', sans-serif;
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background-color: #c2410c; /* Amber for timer */
+  color: white;
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.timerUrgent {
+  background-color: #dc2626; /* Red for urgent timer */
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+}
+
+.watermark {
+  font-family: 'Poppins', sans-serif;
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  background-color: #1d1d1d;
+  padding: 8px 16px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #a0a0a0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid #333;
+}
+
+.watermark:hover {
+  background-color: #2a2a2a;
+  transform: translateY(-2px);
+}
+
+/* Loading and error states */
+.loading, .error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  color: #a0a0a0;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #2a2a2a;
+  border-top-color: var(--accent-lime, #4ade80);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 16px;
+}
+
+.spinnerSmall {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  border-top-color: var(--accent-lime, #4ade80);
+  animation: spin 0.8s linear infinite;
+  box-sizing: border-box;
+  margin-left: 8px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .modal {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    height: 100vh;
+    width: 100%;
+    border-radius: 0;
+  }
+  
+  .leftColumn {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    border-right: none;
+    border-bottom: 1px solid #333333;
+    height: auto;
+    max-width: 100%; /* Allow full width on smaller screens */
+    min-height: 200px; /* Set minimum height */
+    max-height: 250px; /* Limit maximum height */
+  }
+  
+  .noteHeader, .studyTools, .aiAssistant {
+    border-bottom: none;
+    border-right: 1px solid #333333;
+    padding: 12px;
+    height: 100%; /* Ensure all sections have the same height */
+    min-width: 0; /* Allow sections to shrink if needed */
+    overflow-y: auto; /* Add scrolling to each section */
+  }
+  
+  .aiAssistant {
+    border-right: none;
+  }
+
+  .aiChatMessages {
+    max-height: 120px; /* Limit message area height on smaller screens */
+    min-height: 100px; /* Ensure at least some space for messages */
+  }
+
+  .contentContainer {
+    height: calc(100vh - 250px); /* Adjust for the new header height */
+  }
+}
+
+@media (max-width: 768px) {
+  .leftColumn {
+    display: flex;
+    flex-direction: column;
+    max-height: 450px; /* Limit maximum height on mobile */
+  }
+  
+  .noteHeader, .studyTools, .aiAssistant {
+    border-right: none;
+    border-bottom: 1px solid #333333;
+    min-height: auto; /* Allow sections to take only the space they need */
+    max-height: none; /* Remove max height restriction for sections */
+  }
+  
+  .aiAssistant {
+    height: 250px; /* Reduced from 300px */
+    min-height: 200px; /* Ensure minimum height */
+    flex: 1; /* Allow flex grow */
+  }
+  
+  .aiChatMessages {
+    max-height: 150px; /* Ensure message area is not too large */
+  }
+
+  .contentContainer {
+    padding: 16px;
+    height: calc(100vh - 450px); /* Adjust for new header height */
+  }
+}
+
+/* PDF error styles moved to pdfviewer.module.css */
+
+.retryButton {
+  background: linear-gradient(135deg, var(--accent-lime, #4ade80) 0%, #4ade80 100%);
+  color: #000;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: 'Poppins', sans-serif;
+}
+
+.retryButton:hover {
+  background: linear-gradient(135deg, #4ade80 0%, var(--accent-lime, #4ade80) 100%);
+  transform: translateY(-2px);
+}
+
+/* For general containers */
+.previewContainer {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}

@@ -1,0 +1,170 @@
+.landingPage{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 50px;
+    gap: 20px;
+    
+}
+
+.aiChatBadge {
+    background-color: #121212;
+    color: var(--accent-lime);
+    padding: 10px 20px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+.sparkleIcon {
+    width: 20px;
+    height: 20px;
+}
+
+.aiChatBadge h4 {
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.landingPage h1{
+    font-size: 80px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    line-height: 1.2;
+    color: white;
+    /* color: transparent;
+    -webkit-text-stroke: 1.5px var(--lines-borders); */
+    text-align: left;
+}
+.landingPage p{
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--primary);
+    text-align: center;
+}
+.landingpageButtons{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    margin-top: 30px;
+    gap: 30px;
+}
+.goPro{
+    cursor: pointer;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: Poppins, sans-serif;
+    padding: 10px 30px;
+    background-color: transparent;
+    color: var(--primary);
+    font-size: 18px;
+    font-weight: 400;
+    border-radius: 10px;
+    border: 1px solid var(--darker-lines);
+    margin-right: 20px;
+}
+.goPro:hover{
+    color: var(--accent-lime);
+}
+
+.learnMore{
+    font-family: Poppins, sans-serif;
+    padding: 10px 30px;
+    border:none;
+    color: var(--secondary);
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent-lime) 30%, #4ade80 100%);
+    cursor: pointer;
+}
+
+.learnMore:hover{
+   background-color: var();
+}
+
+
+
+@media (max-width:768px){
+    .landingPage{
+        width: 100%;   
+        align-items: flex-start;  
+        padding: 40px 20px; 
+    }
+    .aiChatBadge {
+        align-items: flex-start;
+    }
+    .landingPage h1{
+        font-size: 48px;
+        font-weight: 600;
+        text-align: left;
+    }
+    .landingPage p{
+        font-size: 16px;
+        font-weight: 300;
+        text-align: left;
+    }
+    .landingpageButtons{
+        display: flex;
+        flex-direction: column;
+        justify-content: left;
+        align-items: flex-start;
+        gap: 10px;
+        width: 100%;
+    }
+    .goPro{
+        padding: 10px 30px;
+        font-size: 16px;
+        font-weight: 600;
+        width: 100%;
+    }
+    .learnMore{
+        font-size: 14px;
+        font-weight: 300;
+        padding: 10px 30px;
+        width: 100%;
+    }
+
+}
+
+
+
+@media (max-width:425px){
+    .landingPage h1{
+        font-size: 40px;
+        font-weight: 600;
+        text-align: left;
+    }
+    .landingPage p{
+        font-size: 16px;
+        font-weight: 300;
+        text-align: left;
+    }
+    .landingpageButtons{
+        gap: 0px;
+        margin-left: 0;
+    }
+    .goPro{
+        padding: 10px 20px;
+        font-size: 14px;
+        font-weight: 700;
+    }
+    .learnMore{
+        
+        font-size: 14px;
+        font-weight: 400;
+    }
+
+}
+
+
+

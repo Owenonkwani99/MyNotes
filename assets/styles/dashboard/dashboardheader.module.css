@@ -1,0 +1,195 @@
+.headerContainer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0.5rem 0;
+    overflow: hidden;
+}
+
+.headerContainer.collapsed {
+    padding: 0.5rem;
+    align-items: center;
+}
+
+.userInfo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.headerContainer.collapsed .userInfo {
+    justify-content: center;
+}
+
+.profileImage {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    text-align: center;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    overflow: hidden;
+    position: relative;
+}
+
+.avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    background-color: #303030;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.userDetails {
+    display: flex;
+    flex-direction: column;
+    white-space: nowrap;
+    overflow: hidden;
+    opacity: 0;
+    width: 0;
+    transition: opacity 0.25s ease, width 0.3s ease;
+}
+
+/* This will be applied when the parent sidebar is hovered */
+:global(.sidebar:hover) .userDetails {
+    opacity: 1;
+    width: auto;
+    display: flex;
+}
+
+.username {
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: white;
+    margin: 0;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.userTier {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.65rem;
+    margin-top: 0.25rem;
+    font-weight: 600;
+    width: fit-content;
+}
+
+.freeBadge {
+    background-color: #333;
+    color: #ccc;
+}
+
+.bStudentBadge {
+    background-color: #087ea4;
+    color: white;
+}
+
+.aStudentBadge {
+    background-color: #15803d;
+    color: white;
+}
+
+.upgradeBadge {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    opacity: 0;
+    max-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* This will be applied when the parent sidebar is hovered */
+:global(.sidebar:hover) .upgradeBadge {
+    opacity: 1;
+    max-width: 150px; /* Adjust based on your content */
+}
+
+.upgradeBadge:hover {
+    filter: brightness(1.1);
+}
+
+.upgradeText {
+    white-space: nowrap;
+}
+
+/* For mobile view */
+@media (max-width: 768px) {
+    .headerContainer {
+        padding: 0.5rem;
+    }
+    
+    :global(.sidebar.mobileOpen) .userDetails,
+    :global(.sidebar.mobileOpen) .upgradeBadge {
+        opacity: 1;
+        width: auto;
+        max-width: 150px;
+    }
+}
+
+.logoutButton {
+    background: none;
+    border: none;
+    color: var(--accent-lime);
+    cursor: pointer;
+    padding: 5px;
+    font-size: 0.9rem;
+}
+
+.logoutButton:hover {
+    color: var(--accent-dark-lime);
+}
+
+.dashboardHeader {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #ffffff;
+}
+
+.profileInfo {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.sidebar:hover .profileInfo {
+    opacity: 1;
+}
+
+.tierBadge {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    margin-top: 0.25rem;
+    font-weight: 600;
+}
+
+.tierBadge.free {
+    background-color: #333;
+    color: #ccc;
+}
+
+.tierBadge.bstudent {
+    background-color: #087ea4;
+    color: white;
+}
+
+.tierBadge.astudent {
+    background-color: #15803d;
+    color: white;
+}

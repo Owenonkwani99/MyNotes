@@ -1,0 +1,54 @@
+.container {
+  padding: 1.5rem;
+}
+
+.activeStatus {
+  background-color: rgba(46, 204, 113, 0.15);
+  color: #2ecc71;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.inactiveStatus {
+  background-color: rgba(231, 76, 60, 0.15);
+  color: #e74c3c;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.billingCycle {
+  background-color: rgba(52, 152, 219, 0.1);
+  color: #3498db;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+
+.paymentStatusPending {
+  color: #f39c12;
+  font-weight: 500;
+}
+
+.paymentStatusCompleted {
+  color: #27ae60;
+  font-weight: 500;
+}
+
+.paymentStatusFailed {
+  color: #e74c3c;
+  font-weight: 500;
+}
+
+.pointer {
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 1rem;
+  }
+}

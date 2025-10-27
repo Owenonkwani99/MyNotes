@@ -1,0 +1,86 @@
+.sidebarContainer{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    display: none;
+    
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    top: 0;
+    width: 300px;
+    height: 100vh;
+    background-color: var(--sidebar-background);
+    color: white;
+    transition: right 0.3s ease-in-out, opacity 0.3s ease-in-out;
+    padding-top: 60px;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    right: -250px;
+}
+
+/* Open state */
+.sidebar.open {
+    right: -50px;
+    opacity: 1;
+}
+
+/* Navigation links */
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.sidebar nav a {
+    color: var(--primary);
+    text-decoration: none;
+    padding: 10px ;
+    font-size: 18px;
+    font-weight: 300;
+    transition: background 0.3s;
+}
+
+/* Menu Button */
+.menuIcon {
+    cursor: pointer;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 1100; /* Ensure it is above the sidebar */
+}
+
+.Icons{
+    padding-top: 2px;
+    font-size: 32px;
+    color: var(--primary);
+    z-index: 1100; /* Ensure it is above the sidebar */
+}
+.loginCta{
+    margin-top: 10px;
+    padding: 5px 30px;
+    border: 1px solid var(--primary);
+    border-radius: 10px;
+}
+.signupCta{
+    margin-top: 10px;
+    padding: 5px 20px;
+    border-radius: 10px;
+    background-color: var(--accent-lime);
+    color: black;
+    font-weight: 600;
+}
+
+
+/* Responsive Sidebar for Mobile */
+@media (max-width: 768px) {
+    .sidebarContainer{
+        display: block;
+    }
+    .sidebar {
+        width: 200px;
+        border-radius: 10px;
+    }
+}

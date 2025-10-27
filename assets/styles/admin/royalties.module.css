@@ -1,0 +1,236 @@
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.pageTitle {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.tabContainer {
+  display: flex;
+  border-bottom: 1px solid var(--text-light-gray);
+  margin-bottom: 2rem;
+}
+
+.tabButton {
+  padding: 0.75rem 1.5rem;
+  background: none;
+  border: none;
+  color: var(--text-light-gray);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.tabButton.active {
+  color: var(--accent-lime);
+}
+
+.tabButton.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--accent-lime);
+}
+
+.configSection {
+  background-color: var(--pricing1-background);
+  border-radius: 8px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+
+.configGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.configItem {
+  display: flex;
+  flex-direction: column;
+}
+
+.configLabel {
+  font-size: 0.9rem;
+  color: var(--text-light-gray);
+  margin-bottom: 0.5rem;
+}
+
+.configInput {
+  background-color: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--lines-borders);
+  border-radius: 4px;
+  color: var(--primary);
+  padding: 0.75rem;
+  font-size: 1rem;
+}
+
+.configInput:focus {
+  border-color: var(--accent-lime);
+  outline: none;
+}
+
+.buttonGroup {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.button {
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  border: none;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.primaryButton {
+  background-color: var(--accent-lime);
+  color: #000;
+}
+
+.primaryButton:hover {
+  background-color: var(--accent-dark-lime);
+}
+
+.secondaryButton {
+  background-color: transparent;
+  color: var(--primary);
+  border: 1px solid var(--lines-borders);
+}
+
+.secondaryButton:hover {
+  border-color: var(--primary);
+}
+
+.periodSection {
+  background-color: var(--pricing1-background);
+  border-radius: 8px;
+  padding: 2rem;
+}
+
+.sectionTitle {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--primary);
+  margin-bottom: 1.5rem;
+}
+
+.newPeriodForm {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.tableContainer {
+  overflow-x: auto;
+  margin-top: 2rem;
+}
+
+.dataTable {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+.dataTable th {
+  text-align: left;
+  padding: 1rem;
+  color: var(--text-light-gray);
+  border-bottom: 1px solid var(--lines-borders);
+  font-weight: 500;
+}
+
+.dataTable td {
+  padding: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--primary);
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.tagOpen {
+  background-color: rgba(74, 222, 128, 0.2);
+  color: #4ade80;
+}
+
+.tagCalculating {
+  background-color: rgba(255, 170, 0, 0.2);
+  color: #ffaa00;
+}
+
+.tagCalculated {
+  background-color: rgba(59, 130, 246, 0.2);
+  color: #3b82f6;
+}
+
+.tagPaid {
+  background-color: rgba(139, 92, 246, 0.2);
+  color: #8b5cf6;
+}
+
+.errorMessage {
+  color: #ef4444;
+  padding: 0.75rem;
+  background-color: rgba(239, 68, 68, 0.1);
+  border-radius: 4px;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.errorIcon {
+  color: #ef4444;
+}
+
+.loadingOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  border-top-color: var(--accent-lime);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

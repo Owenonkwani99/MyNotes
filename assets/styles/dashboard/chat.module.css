@@ -1,0 +1,1492 @@
+.chatContainer {
+  display: flex;
+  height: calc(100vh - 50px);
+  width: 100%;
+  position: relative;
+  background-color: #121212;
+  border-radius: 20px;
+  overflow: auto;
+  overscroll-behavior: none;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.chatContainer::-webkit-scrollbar {
+  display: none;
+}
+
+/* Sidebar Styles */
+.chatSidebar {
+  width: 180px;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+}
+
+.sidebarHeader {
+  padding: 1.3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sidebarHeader h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 1rem;
+}
+
+.closeSidebarButton {
+  display: none;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+}
+
+.newChatButton {
+  font-family: 'Poppins', sans-serif;
+  padding: 0.5rem 0.8rem;
+  margin-left: 0.5rem;
+  margin-bottom: 1rem;
+  background-color: #2b2b2b;
+  width:70%;
+  border: none;
+  color: var(--primary);
+  border-radius: 8px;
+  font-weight: 400;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: left;
+  gap: 0.5rem;
+}
+
+.newChatButton:hover {
+  background-color: #3b3b3b;
+}
+
+.newChatButton::after{
+  content: '+';
+  font-size: 14px;
+}
+
+.chatList {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.5rem;
+  scrollbar-width: none;
+}
+
+.chatList::-webkit-scrollbar {
+  display: none;
+}
+
+.chatItem {
+  padding: 0.2rem;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: rgba(255, 255, 255, 0.8);
+  transition: background-color 0.2s;
+}
+
+.chatItem:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.chatItem.active {
+  background-color: rgba(var(--accent-lime-rgb), 0.2);
+  border-left: 3px solid var(--accent-lime);
+}
+
+.chatItemContent {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  overflow: hidden;
+}
+
+.chatItemIcon {
+  color: var(--accent-lime);
+  font-size: 1.2rem;
+}
+
+.chatItemTitle {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  margin-left: 5px;
+}
+
+.deleteChatButton {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  height: 20px;
+  width: 20px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.chatItem:hover .deleteChatButton {
+  opacity: 1;
+}
+
+.deleteChatButton:hover {
+  color: #ff4d4f;
+}
+
+.deleteChatButton svg{
+  width: 20px;
+  height: 20px;
+}
+
+.noChatHistory {
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Main Chat Area */
+.chatMain {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #121212;
+  scrollbar-width: thin;
+}
+
+.chatHeader {
+  padding: 0.5rem 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chatHeader h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 300;
+  text-align: left;
+  flex: 1;
+}
+
+.historyButton {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  display: none;
+}
+
+.menuContainer {
+  position: relative;
+}
+
+.menuButton {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+}
+
+.menuDropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background-color: #1e1e1e;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 0.5rem;
+  z-index: 10;
+  min-width: 150px;
+}
+
+.menuDropdown button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.menuDropdown button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Usage Stats */
+.usageStats {
+  padding: 0.5rem 1.5rem;
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.usageInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.infoIcon {
+  font-size: 1rem;
+  cursor: help;
+  position: relative;
+  color: var(--accent-lime);
+}
+
+.infoIcon:hover {
+  color: var(--accent-lime);
+}
+
+.infoIcon:hover::after {
+  content: 'Monthly message limit based on your subscription tier';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 100%;
+  margin-bottom: 8px;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.8);
+  background-color: #2a2a2a;
+  padding: 0.5rem;
+  border-radius: 4px;
+  width: max-content;
+  max-width: 200px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  z-index: 20;
+  pointer-events: none;
+  white-space: normal;
+  text-align: center;
+}
+
+.infoIcon:hover::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 100%;
+  border-width: 6px;
+  border-style: solid;
+  border-color: #2a2a2a transparent transparent transparent;
+  pointer-events: none;
+}
+
+.usageBar {
+  height: 4px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.usageProgress {
+  height: 100%;
+  background: linear-gradient(135deg, var(--accent-lime) 0%, #4ade80 100%);
+  transition: width 0.3s ease;
+}
+
+/* Chat Messages */
+.chatMessages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-bottom: 80px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+  overscroll-behavior: none;
+}
+
+/* Webkit scrollbar styles */
+.chatMessages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chatMessages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chatMessages::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  transition: background-color 0.2s ease;
+}
+
+.chatMessages::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Hide scrollbar when not in use, show on hover */
+.chatMessages:not(:hover)::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.emptyChat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+  padding: 2rem;
+}
+
+.emptyChatIcon {
+  font-size: 3rem !important;
+  color: var(--accent-lime);
+  margin-bottom: 1rem;
+}
+
+.emptyChat h3 {
+  margin: 0 0 0.5rem 0;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.emptyChat p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 300;
+}
+
+.message {
+  padding: 1rem;
+  border-radius: 16px;
+  animation: fadeIn 0.3s ease;
+}
+
+.userMessage {
+  align-self: flex-end;
+  background-color: #2c2c2c;
+  font-size: 14px;
+  font-weight: 300 !important;
+  max-width: 50%;
+  width: auto;
+}
+
+.chatMessages {
+  align-self: flex-start;
+  font-size: 14px;
+  font-weight: 200 !important;
+}
+
+.messageContent {
+  display: flex;
+}
+
+.aiIcon {
+  color: var(--accent-lime);
+  margin-top: 0.2rem;
+}
+
+.messageText {
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.loadingIndicator {
+  align-self: flex-start;
+  display: flex;
+  gap: 0.3rem;
+  padding: 0.5rem 1rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+}
+
+.typingDot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-lime);
+  border-radius: 50%;
+  animation: typingAnimation 1.5s infinite ease-in-out;
+  opacity: 0.6;
+}
+
+.typingDot:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.typingDot:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+.typingDot:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+/* Chat Input */
+.chatInputForm {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  gap: 0.8rem;
+}
+
+.chatInput {
+  flex: 1;
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font-size: 14px;
+  resize: none;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.chatInput:focus {
+  border-color: var(--accent-lime);
+}
+
+.sendButton {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, var(--accent-lime) 0%, #4ade80 100%);
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.sendButton:hover:not(:disabled) {
+  transform: scale(1.05);
+}
+
+.sendButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Upgrade Banner */
+.upgradeBanner {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.upgradeContent {
+  max-width: 600px;
+  text-align: center;
+  padding: 2rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.lockIcon {
+  font-size: 3rem !important;
+  color: var(--accent-lime);
+  margin-bottom: 1rem;
+}
+
+.upgradeContent h2 {
+  margin: 0 0 1rem 0;
+  color: #fff;
+}
+
+.upgradeContent p {
+  margin: 0 0 1.5rem 0;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.tierLimits {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.tierLimit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tierName {
+  font-weight: 600;
+  color: var(--accent-lime);
+  margin-bottom: 0.3rem;
+}
+
+.tierValue {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.upgradeActions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.upgradeButton {
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.2s;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.upgradeButton:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+.upgradeButton.primary {
+  background: linear-gradient(135deg, var(--accent-lime) 0%, #4ade80 100%);
+  color: #000;
+  border: none;
+}
+
+.upgradeButton.primary:hover {
+  background: linear-gradient(135deg, #4ade80 0%, var(--accent-lime) 100%);
+  box-shadow: 0 4px 12px rgba(74, 222, 128, 0.2);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes typingAnimation {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .chatSidebar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 10;
+    transform: translateX(-100%);
+  }
+  
+  .chatSidebar[data-visible="true"] {
+    transform: translateX(0);
+  }
+  
+  .closeSidebarButton {
+    display: block;
+  }
+  
+  .historyButton {
+    display: block;
+  }
+  
+  .chatHeader h2 {
+    font-size: 1.2rem;
+  }
+  
+  .message {
+    max-width: 90%;
+  }
+}
+
+.studyContext {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: rgba(var(--accent-color-rgb), 0.1);
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 14px;
+  color: var(--accent-color);
+  margin-left: 12px;
+}
+
+.studyContext svg {
+  font-size: 16px;
+}
+
+.downloadPrompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  text-align: center;
+  padding: 2rem;
+}
+
+.downloadPromptContent {
+  background-color: rgba(0, 0, 0, 0.03);
+  border-radius: 12px;
+  padding: 2rem;
+  max-width: 500px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.downloadPromptContent h3 {
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+.downloadPromptContent p {
+  margin-bottom: 1.5rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.downloadButton {
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.downloadButton:hover {
+  background-color: var(--accent-color-dark);
+}
+
+.downloadButton:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* Add new styles for document analysis */
+.loadingContainer {
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: fadeIn 0.3s ease;
+}
+
+.loadingIndicator {
+  display: flex;
+  gap: 0.3rem;
+  padding: 0.5rem 1rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+}
+
+.analysisIndicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background-color: rgba(var(--accent-lime-rgb), 0.1);
+  border-radius: 12px;
+  color: var(--accent-lime);
+  font-size: 14px;
+  animation: pulse 2s infinite ease-in-out;
+}
+
+.analysisIcon {
+  font-size: 16px !important;
+  animation: spin 2s infinite linear;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Update existing loading styles */
+.typingDot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-lime);
+  border-radius: 50%;
+  animation: typingAnimation 1.5s infinite ease-in-out;
+  opacity: 0.6;
+}
+
+.typingDot:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.typingDot:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+.typingDot:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+@keyframes typingAnimation {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+/* Document preview styles based on notes.jsx */
+.documentPreviewContainer {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  width: 100%;
+  max-width: 400px;
+  animation: fadeIn 0.5s ease;
+}
+
+.documentPreview {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.documentIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #fff;
+}
+
+/* PDF icon styling matching Notes.jsx */
+.documentIcon.pdf {
+  background: linear-gradient(135deg, #ff4d4d 0%, #f9cb28 100%);
+}
+
+/* Text icon styling */
+.documentIcon.text {
+  background: linear-gradient(135deg, #2196f3 0%, #4dabf5 100%);
+}
+
+/* Default document icon styling */
+.documentIcon {
+  background: linear-gradient(135deg, #4caf50 0%, #8bc34a 100%);
+}
+
+.documentIcon svg {
+  font-size: 28px;
+}
+
+.documentInfo {
+  flex: 1;
+}
+
+.documentInfo h4 {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--accent-lime);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 300px;
+}
+
+.documentInfo .courseCode {
+  font-size: 12px;
+  padding: 2px 8px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: 8px;
+  color: #fff;
+}
+
+.documentInfo .category {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.analysisProgress {
+  margin-top: 16px;
+}
+
+.analysisProgressBar {
+  height: 4px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.analysisProgressFill {
+  height: 100%;
+  background: linear-gradient(135deg, var(--accent-lime) 0%, #4ade80 100%);
+  transition: width 0.5s ease;
+  animation: progressPulse 1.5s infinite ease-in-out;
+}
+
+.analysisProgressLabel {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  text-align: center;
+}
+
+@keyframes progressPulse {
+  0%, 100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* OCR processing badge */
+.ocrBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: rgba(var(--accent-lime-rgb), 0.15);
+  border-radius: 12px;
+  padding: 4px 12px;
+  font-size: 12px;
+  color: var(--accent-lime);
+  margin-top: 8px;
+  position: relative;
+}
+
+.ocrPulse {
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-lime);
+  border-radius: 50%;
+  animation: ocrPulse 1.5s infinite;
+}
+
+@keyframes ocrPulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+}
+
+/* Upload button in chat input */
+.attachButton {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.attachButton:hover {
+  color: var(--accent-lime);
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 50px;
+}
+
+.attachButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Upload Modal Styles */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  animation: fadeIn 0.3s ease;
+}
+
+.uploadModal {
+  background-color: #1e1e1e;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  animation: modalSlideUp 0.3s ease;
+}
+
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modalHeader h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+.closeButton:hover {
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.modalContent {
+  padding: 20px;
+}
+
+.dropZone {
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 30px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.dropZone:hover {
+  border-color: var(--accent-lime);
+  background-color: rgba(var(--accent-lime-rgb), 0.05);
+}
+
+.uploadIcon {
+  font-size: 48px !important;
+  color: var(--accent-lime);
+  margin-bottom: 16px;
+}
+
+.dropZone p {
+  margin: 0 0 8px 0;
+  color: #fff;
+  font-size: 16px;
+}
+
+.supportedFormats {
+  display: block;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.fileInput {
+  display: none;
+}
+
+.selectedFile {
+  margin-bottom: 20px;
+}
+
+.filePreview {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  gap: 16px;
+}
+
+.fileIcon {
+  font-size: 40px !important;
+  color: var(--accent-lime);
+}
+
+.fileDetails {
+  flex: 1;
+}
+
+.fileName {
+  margin: 0 0 4px 0;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  word-break: break-all;
+}
+
+.fileSize {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+}
+
+.removeFileButton {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+}
+
+.removeFileButton:hover {
+  color: #ff4d4f;
+}
+
+.uploadError {
+  margin-top: 16px;
+  padding: 12px 16px;
+  background-color: rgba(255, 73, 73, 0.15);
+  color: #ff4d4f;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.uploadProgressContainer {
+  margin-top: 20px;
+}
+
+.uploadProgressBar {
+  height: 6px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.uploadProgressFill {
+  height: 100%;
+  background: linear-gradient(135deg, var(--accent-lime) 0%, #4ade80 100%);
+  transition: width 0.3s ease;
+}
+
+.uploadProgressText {
+  text-align: right;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 4px 0 0 0;
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cancelButton {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.cancelButton:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.uploadButton {
+  background: linear-gradient(135deg, var(--accent-lime) 0%, #4ade80 100%);
+  color: #000;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.uploadButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(var(--accent-lime-rgb), 0.2);
+}
+
+.uploadButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Math solution styling - updated for better-react-mathjax */
+.mathSolution {
+  background: #1a1a1a; /* Darker background to make content pop */
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 0 0 15px 0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(var(--accent-lime-rgb), 0.2);
+}
+
+.solutionHeader {
+  background: linear-gradient(90deg, #121212, rgba(var(--accent-lime-rgb), 0.5));
+  color: white;
+  padding: 15px 20px;
+  border-bottom: 1px solid rgba(var(--accent-lime-rgb), 0.3);
+}
+
+.solutionHeader h3 {
+  margin: 0 0 8px 0;
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: #fff;
+}
+
+.solutionHeader p {
+  margin: 0;
+  font-size: 0.95rem;
+  opacity: 0.9;
+  line-height: 1.5;
+}
+
+.parametersSection, .calculationsSection, .insightsSection {
+  padding: 18px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.parametersSection h4, .calculationsSection h4, .insightsSection h4 {
+  margin: 0 0 15px 0;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--accent-lime);
+  display: flex;
+  align-items: center;
+}
+
+.parametersSection h4::before, .calculationsSection h4::before, .insightsSection h4::before {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 3px;
+  background: var(--accent-lime);
+  margin-right: 10px;
+  border-radius: 2px;
+}
+
+.parametersList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.parameterItem {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+  border-left: 3px solid var(--accent-lime);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.parameterItem:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.calculationsSection {
+  background: rgba(255, 255, 255, 0.01);
+}
+
+.calculationStep {
+  margin-bottom: 20px;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  border-left: 3px solid var(--accent-lime);
+  transition: transform 0.2s ease;
+}
+
+.calculationStep:hover {
+  transform: translateY(-2px);
+}
+
+.calculationStep:last-child {
+  margin-bottom: 0;
+}
+
+.stepLabel {
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--accent-lime);
+  font-size: 1.05rem;
+}
+
+.stepFormula {
+  font-family: 'Courier New', monospace;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 16px;
+  border-radius: 6px;
+  overflow-x: auto;
+  white-space: pre;
+  margin-bottom: 10px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Special styling for MathJax */
+.stepFormula :global(.MathJax) {
+  font-size: 1.1em !important;
+}
+
+.stepResult {
+  margin-top: 10px;
+  padding: 10px 0 0 0;
+  font-weight: 500;
+  color: #fff;
+  border-top: 1px dashed rgba(var(--accent-lime-rgb), 0.3);
+}
+
+.insightsSection {
+  background: rgba(var(--accent-lime-rgb), 0.05);
+}
+
+.insightsSection h4 {
+  color: var(--accent-lime);
+}
+
+.insightsSection ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.insightsSection li {
+  margin-bottom: 12px;
+  line-height: 1.5;
+  position: relative;
+}
+
+.insightsSection li::marker {
+  color: var(--accent-lime);
+}
+
+/* Add animations for better user experience */
+.mathSolution {
+  animation: solutionFadeIn 0.4s ease-out;
+}
+
+@keyframes solutionFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.calculationStep {
+  animation: stepSlideIn 0.3s ease-out;
+  animation-fill-mode: both;
+}
+
+.calculationStep:nth-child(2) { animation-delay: 0.1s; }
+.calculationStep:nth-child(3) { animation-delay: 0.2s; }
+.calculationStep:nth-child(4) { animation-delay: 0.3s; }
+.calculationStep:nth-child(5) { animation-delay: 0.4s; }
+
+@keyframes stepSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Dark mode adjustments if needed */
+@media (prefers-color-scheme: dark) {
+  .mathSolution {
+    background: rgba(0, 0, 0, 0.2);
+  }
+  
+  .calculationStep {
+    background: rgba(255, 255, 255, 0.05);
+  }
+  
+  .stepFormula {
+    background: rgba(0, 0, 0, 0.2);
+  }
+}
+
+.tableContainer {
+  margin-top: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 15px;
+  overflow-x: auto;
+}
+
+.tableContainer table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tableContainer th {
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 2px solid rgba(var(--accent-lime-rgb), 0.5);
+  color: var(--accent-lime);
+  font-weight: 600;
+}
+
+.tableContainer td {
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tableContainer tr:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Highlight important results */
+.stepResult {
+  margin-top: 10px;
+  padding: 12px;
+  background: rgba(var(--accent-lime-rgb), 0.1);
+  border-radius: 6px;
+  font-weight: 500;
+  color: var(--accent-lime);
+  border-left: 3px solid var(--accent-lime);
+}
+
+/* Add this to your existing CSS */
+.section-header {
+  display: block;
+  font-weight: 700;
+  font-size: 1.2em;
+  color: #2563eb; /* Blue color - you can change this */
+  margin: 16px 0 8px 0;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.messageText strong.section-header:first-of-type {
+  margin-top: 0;
+}
+
+.messageText p {
+  margin-bottom: 12px;
+}
+
+/* Add these styles for AI message markdown rendering */
+.aiMessage p,
+.aiMessage ul,
+.aiMessage ol {
+  margin-bottom: 0.5em;
+  margin-top: 0.5em;
+}
+.aiMessage p + p,
+.aiMessage ul + ul,
+.aiMessage ol + ol {
+  margin-top: 0;
+}
+.aiMessage strong,
+.aiMessage b {
+  font-weight: bold;
+  color: #1a237e;
+}
+.aiMessage h1,
+.aiMessage h2,
+.aiMessage h3 {
+  font-weight: bold;
+  color: #0d47a1;
+  margin-top: 1em;
+  margin-bottom: 0.5em;
+  line-height: 1.2;
+}
+.aiMessage li {
+  margin-bottom: 0.2em;
+}

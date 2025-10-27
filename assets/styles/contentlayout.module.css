@@ -1,0 +1,49 @@
+.contentLayout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Full viewport height */
+    margin: auto;
+}
+.mainContent{
+    flex: 1;
+    display: grid;
+    grid-template-columns: auto 1fr; /* 50px left line, 1fr content */
+    gap: 20px;
+}
+.leftLine{
+    height: 100%;
+    margin-left: 50px;
+    grid-column: 1; /* Place in the first column */
+    position: relative; /* Set position to relative */
+    z-index: -1; /* Send to back */
+}
+
+.contentMain{
+    display: flex;
+    flex-direction: column;
+    width: 100%;  
+    min-height: 100vh; /* Full viewport height */
+}
+
+@media (max-width: 767px){
+    .mainContent{
+        display: flex;
+        flex-direction: column;
+
+    }
+    .topLine{
+        display: none;    
+    }
+    .leftLine{
+        display: none; /* Hide on smaller screens */
+    }
+    .contentMain{
+        flex-grow: 1;
+    }
+}
+
+@media (max-width:1024px){
+    .topLine{
+        margin-top: 100px;
+    }
+}

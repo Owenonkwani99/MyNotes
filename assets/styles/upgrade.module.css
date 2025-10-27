@@ -1,0 +1,429 @@
+/* Main Container */
+.upgradePage {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #111 0%, #1a1a1a 100%);
+  color: var(--primary);
+  font-family: 'Poppins', sans-serif;
+}
+
+.header {
+  padding: 1.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.backButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  border: none;
+  color: var(--primary);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.backButton:hover {
+  color: var(--accent-lime);
+}
+
+.upgradeContainer {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
+}
+
+/* Heading Section */
+.upgradeHeading {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.upgradeHeading h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  background: linear-gradient(90deg, var(--accent-lime) 0%, #4ade80 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+.upgradeHeading p {
+  font-size: 1.2rem;
+  color: #aaa;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Billing Toggle */
+.billingToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.billingToggle span {
+  font-size: 1rem;
+  color: #888;
+  transition: color 0.3s ease;
+}
+
+.billingToggle span.active {
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 30px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #333;
+  transition: .4s;
+  border-radius: 34px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 22px;
+  width: 22px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: var(--accent-lime);
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px var(--accent-lime);
+}
+
+input:checked + .slider:before {
+  transform: translateX(30px);
+}
+
+.saveBadge {
+  font-size: 0.7rem;
+  background-color: rgba(var(--accent-lime-rgb), 0.2);
+  color: var(--accent-lime);
+  padding: 0.2rem 0.5rem;
+  border-radius: 20px;
+  margin-left: 0.5rem;
+  vertical-align: middle;
+}
+
+/* Plans Container */
+.plansContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-bottom: 4rem;
+}
+
+.planCard {
+  background: linear-gradient(145deg, #1d1d1d, #212121);
+  border-radius: 20px;
+  padding: 2rem;
+  position: relative;
+  transition: all 0.3s ease;
+  border: 1px solid #333;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.planCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.recommended {
+  border-color: var(--accent-lime);
+  box-shadow: 0 0 20px rgba(var(--accent-lime-rgb), 0.2);
+}
+
+.recommendedBadge {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, var(--accent-lime) 0%, #4ade80 100%);
+  color: #000;
+  padding: 0.3rem 1rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.currentPlan {
+  border-color: #555;
+}
+
+.planIcon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.planName {
+  font-size: 1.5rem;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.planPrice {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.currency {
+  font-size: 1.2rem;
+  vertical-align: top;
+  position: relative;
+  top: 0.5rem;
+}
+
+.amount {
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+.period {
+  font-size: 1rem;
+  color: #888;
+}
+
+.savingsTag {
+  background: rgba(var(--accent-lime-rgb), 0.2);
+  color: var(--accent-lime);
+  text-align: center;
+  padding: 0.3rem;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.planDescription {
+  text-align: center;
+  color: #888;
+  margin-bottom: 1.5rem;
+  flex-grow: 0;
+}
+
+.planButton {
+  background-color: var(--accent-lime);
+  color: #000;
+  border: none;
+  border-radius: 10px;
+  padding: 0.8rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  margin-bottom: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.planButton:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.currentButton {
+  cursor: default;
+}
+
+.featuresList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex-grow: 1;
+}
+
+.featuresList li {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.8rem;
+  font-size: 0.95rem;
+}
+
+.included {
+  color: var(--primary);
+}
+
+.excluded {
+  color: #666;
+}
+
+.checkIcon {
+  font-size: 1.2rem;
+  color: var(--accent-lime);
+}
+
+.closeIcon {
+  font-size: 1.2rem;
+  color: #666;
+}
+
+/* Testimonials Section */
+.testimonials {
+  margin-bottom: 4rem;
+}
+
+.testimonials h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 1.8rem;
+}
+
+.testimonialsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.testimonialCard {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 15px;
+  padding: 1.5rem;
+  position: relative;
+}
+
+.testimonialCard::before {
+  content: '"';
+  position: absolute;
+  top: 0;
+  left: 15px;
+  font-size: 5rem;
+  line-height: 1;
+  color: rgba(var(--accent-lime-rgb), 0.2);
+  font-family: serif;
+}
+
+.testimonialCard p {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 1rem;
+}
+
+.testimonialAuthor {
+  color: #888;
+  font-style: italic;
+  text-align: right;
+}
+
+/* FAQ Section */
+.faq {
+  margin-bottom: 4rem;
+}
+
+.faq h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 1.8rem;
+}
+
+.faqGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.faqItem {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 15px;
+  padding: 1.5rem;
+}
+
+.faqItem h3 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  color: var(--accent-lime);
+  font-size: 1.1rem;
+}
+
+.faqItem p {
+  color: #aaa;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 2rem;
+  border-top: 1px solid #333;
+  color: #888;
+}
+
+.footer a {
+  color: var(--accent-lime);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer a:hover {
+  color: #4ade80;
+  text-decoration: underline;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .upgradeHeading h1 {
+    font-size: 2rem;
+  }
+  
+  .plansContainer {
+    grid-template-columns: 1fr;
+  }
+  
+  .testimonialCard, .faqItem {
+    padding: 1.2rem;
+  }
+}
+
+/* Animation for plan cards */
+@keyframes highlightPlan {
+  0% {
+    box-shadow: 0 0 0 transparent;
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(var(--accent-lime-rgb), 0.3);
+  }
+  100% {
+    box-shadow: 0 0 0 transparent;
+  }
+}
+
+.recommended {
+  animation: highlightPlan 3s infinite;
+} 

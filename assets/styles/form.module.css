@@ -1,0 +1,178 @@
+.formContainer{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+}
+.formContainer h1{
+    font-size: 80px;
+    font-weight: 400;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--lines-borders);
+    text-align: center;
+    margin-bottom: 50px;
+}
+.formContent{
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    width: 90%;
+}
+.formContent form{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: 50%;
+}
+.formContent form input{
+    font-family: Poppins, sans-serif;
+    width: 90%;
+    height: 50px;
+    border-radius: 15px;
+    border: none; /* Ensure border is set to none */
+    padding: 10px;
+    font-size: 18px; /* Set font size to 18px */
+    font-weight: 300;
+    color: var(--primary);
+    background-color: var(--pricing1-background);
+}
+.formContent form input:focus {
+    outline: none; /* Remove outline on focus */
+    border: none; /* Ensure border is set to none on focus */
+}
+
+.formContent form input:-webkit-autofill {
+    background-color: var(--pricing1-background) !important; /* Change background color */
+    color: var(--primary) !important; /* Change text color */
+    font-size: 18px; /* Ensure font size is consistent */
+}
+
+.formContent form ::placeholder{
+    padding-left: 10px;
+    font-size: 16px;
+    color: var(--text-gray); 
+}
+.formContent form input::content{
+    border:none;
+}
+.formContent form textarea{
+    font-family: Poppins, sans-serif;
+    width: 90%;
+    height: 200px;
+    border-radius: 15px;
+    padding: 10px;
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--primary);
+    border: none;
+    background-color: var(--pricing1-background);
+}
+.formContent form textarea:focus {
+    outline: none; /* Remove outline on focus */
+    border: none; /* Ensure border is set to none on focus */
+}
+
+.formContent form button{
+    font-family: Poppins, sans-serif;
+    width: 90%;
+    height: 50px;
+    border-radius: 15px;
+    border: 1px solid var(--darker-lines);
+    background-color: transparent;
+    color: var(--darker-lines);
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.formContent form button:hover{
+    border: 1px solid var(--accent-lime);
+}
+
+
+.typedWords{
+    background-color: var(--pricing1-background);
+    padding: 20px 50px;
+    border-radius: 50px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: left;
+    justify-content: flex-start;
+}
+.typedWords h3{
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--darker-lines);
+}
+.formDataDisplay {
+    display: flex;
+    flex-direction: column;
+    justify-content: right;
+    align-items: left;
+    background-color: transparent;
+    margin-top: 20px;
+    border-radius: 5px;
+    width: 100%;
+    overflow: hidden;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+.formDataDisplay p {
+    font-size: 18px;
+    font-weight: 100 ;
+    color: #a3cbd2;
+    margin-top: 10px;
+}
+.formInput {
+    margin-left: 10px !important;
+}
+.formData {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 20px;
+    width: max-content;
+    margin-top: 0;
+}
+
+@media (max-width:768px){
+    .formContainer{
+        margin-top: 100px;
+    }
+    .formContainer h1{
+        font-size: 48px;
+        font-weight: 300;
+        margin-top: 20px;
+        text-align: center;
+        color: transparent;
+        -webkit-text-stroke: 1px var(--lines-borders);
+    }
+    .formContent{
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+    }
+    .formContent form{
+        width: 100%;
+    }
+    .formContent form input{
+        width: 100%;
+    }
+    .formContent form textarea{
+        width: 100%;
+    }
+    .formContent form button{
+        width: 100%;
+    }
+    .typedWords{
+        display: none;
+    }
+}

@@ -1,0 +1,75 @@
+.promoCard{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+.promoCardContent{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+    width: 70%;
+    height: 40svh;
+    border-radius: 50px;
+    background: linear-gradient(to bottom, var(--secondary), #142000);
+    padding: 50px;
+}
+.promoCardDetails{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+}
+.promoCardDetails h1{
+    font-size: 40px;
+    font-weight: 400;
+    color: var(--accent-lime);
+}
+.promoCardDetails p{
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--lines-borders);
+    
+}
+.promoCardDetails .noPayment{
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--lines-borders);
+}
+.promoCardContent img{
+    width: 30px;
+    height: 30px;
+    align-self: flex-start;
+}
+
+@media (max-width:768px){
+    .promoCardContent{
+        flex-direction: row;
+        gap: 20px;
+        height: 200px;
+        padding: 30px;
+        width: 100%;
+        border-radius: 20px;
+    }
+    .promoCardDetails h1{
+        font-size: 24px;
+        font-weight: 300;
+    }
+    .promoCardDetails p{
+        font-size: 14px;
+        font-weight: 300;
+    }
+    .promoCardDetails .noPayment{
+        font-size: 12px;
+        font-weight: 300;
+    }
+    .promoCardContent img{
+        width: 20px;
+        height: 20px;
+    }
+}
+

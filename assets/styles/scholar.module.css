@@ -1,0 +1,127 @@
+.scholar{
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    
+
+}
+.scholarContent{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+}
+.scholarContent h1{
+    font-size: 80px;
+    font-weight: 400;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--lines-borders);
+    text-align: center;
+}
+.scholarContent p{
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--primary);
+    text-align: center;
+    width: 80%;
+}
+.scholarButton{
+    display: flex;
+    gap: 10px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    background-color: var(--secondary);
+    border-radius: 50px;
+    padding: 20px 30px;
+    width: 50%;
+    cursor: pointer;
+}
+.scholarButton button{
+    font-family: Poppins, sans-serif;
+    padding: inherit;
+    background-color: var(--accent-lime);
+    color: black;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+}
+.scholarButton img{
+    width: 40px;
+    height: 40px;
+}
+.scholarButton h3{
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--primary);
+}
+
+@media (max-width:768px){
+    .scholarContent h1{
+        font-size: 48px;
+        font-weight: 300;
+        margin-top: 20px;
+        text-align: center;
+        color: transparent;
+        -webkit-text-stroke: 1px var(--lines-borders);
+    }
+    .scholarContent p{
+        font-size: 16px;
+        font-weight: 300;
+        margin-left: 20px;
+        text-align: center;
+        width: 100%;
+    }
+    .scholarButton{
+        width: 90%;
+        padding: 10px 20px;
+    }
+    .scholarButton button{
+        padding: inherit;
+        font-size: 14px;
+    }
+    .scholarButton h3{
+        font-size: 12px;
+        text-align: center;
+    }
+    .scholarButton img{
+        width: 30px;
+        height: 30px;
+    }
+}
+
+@media (max-width:1024px){
+    .scholarContent h1{
+        font-size: 48px;
+        font-weight: 300;
+        margin-top: 20px;
+        text-align: center;
+        color: transparent;
+        -webkit-text-stroke: 1px var(--lines-borders);
+    }
+    .scholarContent p{
+        font-size: 16px;
+        font-weight: 300;
+        margin-left: 20px;
+        text-align: center;
+        width: 100%;
+    }
+}
+
+@media (max-width:425px){
+    .scholarContent h1{
+        font-size: 36px;
+        font-weight: 300;
+        margin-top: 20px;
+        text-align: center;
+        color: transparent;
+        -webkit-text-stroke: 1px var(--lines-borders);
+    }
+}

@@ -1,0 +1,176 @@
+.sidebar {
+  width: 70px; /* Default collapsed width */
+  height: 100vh;
+  background-color: #1e3a8a; /* Primary blue color */
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  transition: width 0.3s ease;
+  overflow: hidden;
+  position: relative;
+  z-index: 20;
+}
+
+.sidebar.hoverExpand:hover {
+  width: 240px; /* Expanded width on hover */
+}
+
+.sidebarHeader {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  height: 70px;
+  overflow: hidden;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: white;
+  white-space: nowrap;
+}
+
+.logoIcon {
+  font-size: 2rem;
+  min-width: 32px;
+  margin-right: 0.75rem;
+}
+
+.logoText {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  white-space: nowrap;
+}
+
+.sidebar:hover .logoText {
+  opacity: 1;
+}
+
+.sidebarNav {
+  flex: 1;
+  padding: 1rem 0;
+  overflow-y: auto;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  transition: all 0.2s;
+  position: relative;
+  margin: 0.25rem 0;
+  white-space: nowrap;
+  width: 100%;
+}
+
+.navItem:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.navItem.active {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: white;
+  border-left: 4px solid #60a5fa; /* Light blue accent */
+}
+
+.navIcon {
+  font-size: 1.25rem;
+  min-width: 24px;
+  margin-right: 0.75rem;
+  display: flex;
+  align-items: center;
+}
+
+.navLabel {
+  font-size: 0.95rem;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+}
+
+.sidebar:hover .navLabel {
+  opacity: 1;
+}
+
+
+
+.sidebarFooter {
+  border-top: 2px solid rgba(255, 255, 255, 0.1);
+
+}
+
+.logoutButton {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  margin: 0.5rem 0rem;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  white-space: nowrap;
+}
+
+.logoutButton:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  width: 100%;
+}
+
+.logoutButton svg {
+  min-width: 24px;
+  margin-right: 0.75rem;
+}
+
+.logoutButton span {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.sidebar:hover .logoutButton span {
+  opacity: 1;
+}
+
+/* Mobile sidebar specific styles */
+.overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 10;
+}
+
+.overlay.visible {
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    z-index: 100;
+    width: 0; /* Start closed on mobile */
+    transition: width 0.3s ease;
+  }
+  
+  .sidebar.hoverExpand {
+    width: 0; /* Override hover behavior on mobile */
+  }
+  
+  .sidebar.hoverExpand:hover {
+    width: 0; /* Override hover behavior on mobile */
+  }
+  
+  .mobileSidebar {
+    width: 240px; /* Always expanded on mobile when shown */
+  }
+} 

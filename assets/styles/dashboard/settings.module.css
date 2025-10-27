@@ -1,0 +1,663 @@
+.settingsContainer {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  color: #fff;
+}
+
+.settingsHeader {
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.settingsHeader h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(to right, #fff, #e0e0e0);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.settingsHeader p {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.1rem;
+}
+
+.saveSuccess {
+  background: rgba(var(--accent-lime-rgb), 0.2);
+  border-left: 4px solid var(--accent-lime);
+  padding: 1rem;
+  margin-bottom: 2rem;
+  border-radius: 0 8px 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.settingsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+}
+
+.settingsCard {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.settingsCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cardHeader svg {
+  color: var(--accent-lime);
+}
+
+.cardHeader h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.5rem;
+  margin: 0;
+  color: #fff;
+}
+
+.cardHeader h2 svg {
+  color: var(--accent-lime);
+}
+
+.settingsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.settingItem {
+  position: relative;
+}
+
+.settingItem label {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.settingDescription {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 0.5rem;
+}
+
+/* Account Management */
+.accountButton {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+  font-family: 'Poppins', sans-serif;
+}
+
+.accountButton:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+.accountButton svg {
+  color: var(--primary);
+}
+
+.changeForm {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 1.5rem;
+  animation: fadeIn 0.3s ease;
+}
+
+.changeForm h3 {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  font-size: 1.2rem;
+  color: #fff;
+}
+
+.formGroup {
+  margin-bottom: 1.5rem;
+}
+
+.formGroup label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.formGroup input {
+  font-family: Poppins, sans-serif;
+  width: 100%;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 1rem;
+}
+
+.formGroup input:disabled {
+  font-family: Poppins, sans-serif;
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.formGroup input:focus {
+  font-family: Poppins, sans-serif;
+  outline: none;
+  border-color: var(--accent-lime);
+  box-shadow: 0 0 0 2px rgba(var(--accent-lime-rgb), 0.3);
+}
+
+.formActions {
+  font-family: Poppins, sans-serif;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.errorMessage {
+  color: red;
+  border: 1px solid red;
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.cancelButton,
+.saveButton {
+  font-family: Poppins, sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 400;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cancelButton {
+  font-family: Poppins, sans-serif;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.cancelButton:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.saveButton {
+  font-family: Poppins, sans-serif;
+  background: linear-gradient(135deg, var(--accent-lime) 0%, #4ade80 100%);
+  color: #000;
+  border: none;
+}
+
+.saveButton:hover {
+  background: linear-gradient(135deg, #4ade80 0%, var(--accent-lime) 100%);
+  transform: translateY(-2px);
+}
+
+
+
+/* Subscription & Billing */
+.currentPlanInfo {
+  margin-bottom: 1.5rem;
+}
+
+.currentPlanInfo h3 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: #fff;
+}
+
+.planBadge {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+}
+
+.freeBadge,
+.basicBadge,
+.premiumBadge {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.freeBadge {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-weight: 400;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.basicBadge {
+  background: linear-gradient(135deg, var(--accent-lime) 0%, #4ade80 100%);
+  color: #000;
+  font-weight: 400;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.premiumBadge {
+  background-color: #000;
+  color: #fff;
+  font-weight: 400;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.billingActions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.billingButton {
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 400;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.billingButton:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Theme Selector */
+.themeSelector {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.themeOption {
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  border: 2px solid transparent;
+  width: 100px;
+}
+
+.themeOption:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.themeOption.selected {
+  border-color: var(--accent-lime);
+  background: rgba(var(--accent-lime-rgb), 0.1);
+}
+
+.themeSwatch {
+  font-family: 'Poppins', sans-serif;
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.settingsSection label{
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.selectedIcon {
+  font-family: 'Poppins', sans-serif;
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: var(--accent-lime);
+  color: #000;
+  border-radius: 50%;
+  padding: 2px;
+  font-size: 16px !important;
+}
+
+/* Select Input */
+.selectInput {
+  font-family: 'Poppins', sans-serif;
+  width: 100%;
+  padding: 0.75rem;
+  background-color: #1d1d1d;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 300;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 16px;
+}
+
+.selectInput:focus {
+  outline: none;
+  border-color: var(--accent-lime);
+  box-shadow: 0 0 0 2px rgba(var(--accent-lime-rgb), 0.3);
+}
+
+.selectInput option{
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+}
+
+.selectInput option:hover{
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Toggle Switch */
+.settingToggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.toggleSwitch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 24px;
+}
+
+.toggleSwitch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggleSlider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.1);
+  transition: .4s;
+  border-radius: 34px;
+}
+
+.toggleSlider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+input:checked + .toggleSlider {
+  background-color: var(--accent-lime);
+}
+
+input:focus + .toggleSlider {
+  box-shadow: 0 0 1px var(--accent-lime);
+}
+
+input:checked + .toggleSlider:before {
+  transform: translateX(26px);
+}
+
+/* Privacy Links */
+.privacyLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.privacyLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  color: #fff;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.privacyLink:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(5px);
+}
+
+/* Security Actions */
+.securityActions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.securityButton {
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.securityButton:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Delete Account */
+.deleteAccountButton {
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 0, 0, 0.1);
+  border: 1px solid rgba(255, 0, 0, 0.2);
+  border-radius: 8px;
+  color: #ff5757;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.deleteAccountButton:hover {
+  background: rgba(255, 0, 0, 0.15);
+}
+
+
+.deleteConfirm {
+  background: rgba(255, 0, 0, 0.1);
+  border-radius: 8px;
+  padding: 1.5rem;
+  animation: fadeIn 0.3s ease;
+}
+
+.deleteConfirm p {
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 1.5rem;
+}
+
+.deleteActions {
+  display: flex;
+  gap: 1rem;
+}
+
+.cancelDeleteButton,
+.confirmDeleteButton {
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex: 1;
+}
+
+.cancelDeleteButton {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.cancelDeleteButton:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.confirmDeleteButton {
+  background: rgba(255, 0, 0, 0.7);
+  border: none;
+  color: #fff;
+}
+
+.confirmDeleteButton:hover {
+  background: rgba(255, 0, 0, 0.8);
+}
+
+/* Save Button */
+.saveButtonContainer {
+  margin-top: 3rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.saveButton {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 2rem;
+  background: linear-gradient(135deg, var(--accent-lime) 0%, #4ade80 100%);
+  border: none;
+  border-radius: 8px;
+  color: #000;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.saveButton:hover {
+  background: linear-gradient(135deg, #4ade80 0%, var(--accent-lime) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(var(--accent-lime-rgb), 0.3);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .settingsContainer {
+    padding: 1rem;
+  }
+  
+  .settingsGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .settingsHeader h1 {
+    font-size: 2rem;
+  }
+  
+  .themeSelector {
+    justify-content: center;
+  }
+  
+  .deleteActions {
+    flex-direction: column;
+  }
+} 
