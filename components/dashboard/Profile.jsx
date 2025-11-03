@@ -15,7 +15,7 @@ import {
 } from "@mui/icons-material";
 import Link from "next/link";
 
-// ✅ Utility functions for date formatting
+// Utility functions for date formatting
 const formatDate = (dateString) => {
   if (!dateString) return "N/A";
   const date = new Date(dateString);
@@ -26,7 +26,7 @@ const formatDate = (dateString) => {
   });
 };
 
-// ✅ SSR-friendly Profile component
+// SSR-friendly Profile component
 export default function Profile({ user, userTier }) {
   const [isEditing, setIsEditing] = useState(false);
   const [saveStatus, setSaveStatus] = useState({ type: "", message: "" });
@@ -90,7 +90,7 @@ export default function Profile({ user, userTier }) {
     setIsEditing(false);
   };
 
-  // ✅ Tier Badge Renderer
+  // Tier Badge Renderer
   const renderTierBadge = (tierName) => {
     switch (tierName) {
       case "A Student":
