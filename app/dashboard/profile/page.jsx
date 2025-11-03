@@ -5,22 +5,28 @@ import { getServerUser } from '@/lib/auth';
 
 const ProfilePage = async () => {
   try {
+    // Fetch user directly on the server
     const { user } = await getServerUser();
 
+    // If no user is found, redirect or show a fallback (optional)
     if (!user) {
       return (
         <>
           <Head>
             <title>Profile | MyNotes</title>
-            <meta name="description" content="View and manage your MyNotes profile" />
+            <meta name="description" content="Login to access your profile" />
           </Head>
-          <div className="flex items-center justify-center h-64">
-            <p className="text-gray-500 text-lg">Loading profile...</p>
+          <div style={{ padding: '2rem', textAlign: 'center' }}>
+            <h2>You must be logged in to view this page.</h2>
+            <a href="/auth/login" style={{ color: '#0070f3' }}>
+              Go to Login
+            </a>
           </div>
         </>
       );
     }
 
+    // Normalize tier from all possible sources
     const userTier =
       user?.Tier?.name ||
       user?.tier?.name ||
@@ -33,24 +39,22 @@ const ProfilePage = async () => {
       <>
         <Head>
           <title>My Profile | MyNotes</title>
-          <meta name="description" content="Manage your MyNotes profile and account settings" />
+          <meta
+            name="description"
+            content="Manage your MyNotes profile and account settings"
+          />
         </Head>
-        <Profile userTier={userTier} user={user} />
+
+        {/* Pass user data to Profile component (SSR) */}
+        <Profile user={user} userTier={userTier} />
       </>
     );
   } catch (error) {
-    console.error('Error loading user:', error);
+    console.error('Error loading ProfilePage:', error);
     return (
-      <>
-        <Head>
-          <title>Error | MyNotes</title>
-        </Head>
-        <div className="flex items-center justify-center h-64">
-          <p className="text-red-500 text-lg">
-            Failed to load profile. Please try again later.
-          </p>
-        </div>
-      </>
+      <div style={{ padding: '2rem', textAlign: 'center', color: 'red' }}>
+        <h2>Something went wrong loading your profile.</h2>
+      </div>
     );
   }
 };
