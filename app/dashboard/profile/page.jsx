@@ -5,7 +5,7 @@ import { getServerUser } from '@/lib/auth';
 
 const ProfilePage = async () => {
   try {
-    // Fetch user directly on the server
+    
     const { user } = await getServerUser();
 
     // If no user is found, redirect or show a fallback (optional)
